@@ -14,6 +14,7 @@ The expected behaviour of each page is described in a spec, and the tests are cr
 | `playwright.config.ts` | Playwright settings |
 | `allurerc.mjs` | Allure report settings |
 | `Dockerfile` | Image to run the tests in Docker |
+| `Jenkinsfile` | Script of the local Jenkins job |
 
 Pages covered: Login, ToDo, SignUp, Shop, Actions, Navigation.
 
@@ -65,10 +66,17 @@ open allure-report/index.html
 - The image trusts that certificate, so do not share it outside the company.
 - The message `Could not clean output directory: EBUSY` is harmless.
 
+## Run in Jenkins
+
+The local Jenkins job [playwright-tests](http://localhost:8080/job/playwright-tests/) builds the Dockerfile and runs the tests in it. Docker Desktop must be running.
+
+1. Open the job and click **Build with Parameters**.
+2. Leave `TESTS` empty for all tests, or enter one page, e.g. `tests/todo.spec.ts`.
+3. Open **Allure Report** on the build page. The last report is also in `allure-report/index.html`.
+
+- The job has its own copy of the `Jenkinsfile`: after changing the file, change the job too.
+- `/run-tests jenkins` needs a Jenkins API token in `JENKINS_USER` and `JENKINS_TOKEN`.
+
 ## Known bugs of the site
 
 - `SIGNUP-05`: the profile photo accepts files that are not pictures. The test is marked as an expected failure: it shows a ✘ in the list but does not fail the run. When the site is fixed the run fails, and the mark must be removed.
-
-## Planned
-
-- Run the tests in a local Jenkins job (`/run-tests jenkins` needs it)

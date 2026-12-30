@@ -7,7 +7,7 @@ Input: where (local, docker or jenkins; default local) and what (page, scenario 
 
 - **local**: npm test -- <what>. For debug, add --headed.
 - **docker**: use the build and run commands in Readme.md. Always build first, so the image has the latest tests.
-- **jenkins**: build the Docker image first, then start the job playwright-tests and wait for its result:
+- **jenkins**: start the job playwright-tests (it builds the Docker image itself) and wait for its result:
   curl -fsS -u "$JENKINS_USER:$JENKINS_TOKEN" --data-urlencode "TESTS=<what>" http://localhost:8080/job/playwright-tests/buildWithParameters
   If the variables or the job are missing, stop and tell the user. Never print the token.
 
