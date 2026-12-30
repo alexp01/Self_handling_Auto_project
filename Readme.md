@@ -68,13 +68,15 @@ open allure-report/index.html
 
 ## Run in Jenkins
 
-The local Jenkins job [playwright-tests](http://localhost:8080/job/playwright-tests/) builds the Dockerfile and runs the tests in it. Docker Desktop must be running.
+The local Jenkins job [playwright-tests](http://localhost:8080/job/playwright-tests/) reads the `Jenkinsfile` and the tests from the `main` branch on GitHub, builds the Dockerfile and runs the tests in it. Docker Desktop must be running.
+
+**Push your changes first:** Jenkins runs what is on GitHub, not the files on your Mac.
 
 1. Open the job and click **Build with Parameters**.
 2. Leave `TESTS` empty for all tests, or enter one page, e.g. `tests/todo.spec.ts`.
-3. Open **Allure Report** on the build page. The last report is also in `allure-report/index.html`.
+3. Open **Allure Report** on the build page.
 
-- The job has its own copy of the `Jenkinsfile`: after changing the file, change the job too.
+- Job settings: Pipeline script from SCM, Git, branch `*/main`, script path `Jenkinsfile`. The Jenkins Git plugin is needed.
 - `/run-tests jenkins` needs a Jenkins API token in `JENKINS_USER` and `JENKINS_TOKEN`.
 
 ## Known bugs of the site
